@@ -1,0 +1,8 @@
+VSVersionInfo(ffi=FixedFileInfo(filevers=(1, 7, 0, 0), prodvers=(1, 7, 0, 0), mask=0x3f, flags=0, OS=0x40004, fileType=1, subtype=0, date=(0,0)),kids=[StringFileInfo([StringTable('040904B0', [StringStruct('CompanyName','سمین افزار'),
+StringStruct('FileDescription','Amval - Fixed Asset Management'),
+StringStruct('FileVersion','1.7.0'),
+StringStruct('InternalName','Amval'),
+StringStruct('OriginalFilename','Amval.exe'),
+StringStruct('ProductName','Amval'),
+StringStruct('ProductVersion','1.7.0'),
+StringStruct('LegalCopyright','© ۲۰۲۶ سمین افزار — تمامی حقوق برنامه محفوظ است.')])]), VarFileInfo([VarStruct('Translation',[1033,1200])])])

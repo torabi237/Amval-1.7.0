@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیش‌نمایش رابط کاربری — اموال (طرح پیشنهادی ۱.۶)</title>
+<style>
+  @font-face {
+    font-family: "Nazanin";
+    src: url("fonts/B Nazanin-.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: "Nazanin";
+    src: url("fonts/B Nazanin Bold-.ttf") format("truetype");
+    font-weight: 700;
+  }
+
+  :root {
+    --bg: #f1f5fa;
+    --surface: #ffffff;
+    --surface-2: #f7fafc;
+    --line: #e4ecf4;
+    --line-strong: #d3e0ec;
+    --ink: #14243b;
+    --ink-2: #3d5169;
+    --muted: #7086a0;
+    --brand: #0d7d8c;
+    --brand-2: #0a6270;
+    --brand-soft: #e4f3f5;
+    --navy: #102437;
+    --navy-2: #17324b;
+    --navy-line: #22405c;
+    --good: #16805f;
+    --good-soft: #e3f6ee;
+    --warn: #b4680f;
+    --warn-soft: #fdf1e0;
+    --danger: #c14a5c;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(16, 36, 59, .04), 0 10px 28px -18px rgba(16, 36, 59, .35);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #dfe7f0;
+    color: var(--ink);
+    font-family: "Nazanin", "Vazirmatn", "Segoe UI", Tahoma, sans-serif;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- نوار بالای پیش‌نمایش ---------- */
+  .preview-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 22px;
+    background: #0b1b2b;
+    color: #dce8f3;
+    font-size: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  .preview-bar .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #37c4a0; box-shadow: 0 0 0 4px rgba(55, 196, 160, .18);
+    flex: none;
+  }
+  .preview-bar b { font-weight: 700; color: #fff; }
+  .preview-bar .hint { color: #8fa8bf; }
+  .preview-bar .spacer { flex: 1; }
+  .switch {
+    display: inline-flex;
+    background: #16293c;
+    border: 1px solid #263d53;
+    border-radius: 999px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .switch button {
+    font: inherit;
+    color: #a9bfd4;
+    background: transparent;
+    border: 0;
+    border-radius: 999px;
+    padding: 6px 16px;
+    cursor: pointer;
+    transition: .18s;
+  }
+  .switch button:hover { color: #fff; }
+  .switch button.on { background: #0d7d8c; color: #fff; box-shadow: 0 4px 12px -6px #0d7d8c; }
+
+  /* ---------- صحنه ---------- */
+  .stage { padding: 22px; display: flex; justify-content: center; }
+  .fit { transform-origin: top center; }
+
+  .app {
+    width: 1440px;
+    max-width: 100%;
+    height: 940px;
+    background: var(--bg);
+    border-radius: 22px;
+    box-shadow: 0 30px 70px -30px rgba(9, 24, 40, .55), 0 0 0 1px rgba(10, 30, 50, .06);
+    display: flex;
+    overflow: hidden;
+    direction: rtl;
+  }
+
+  /* ---------- نوار کناری ---------- */
+  .rail {
+    flex: none;
+    width: 96px;
+    background: linear-gradient(180deg, var(--navy) 0%, #0d2033 60%, #0b1b2b 100%);
+    color: #cfe0ef;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 22px 12px 16px;
+    transition: width .22s ease;
+    position: relative;
+  }
+  .rail::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 1px;
+    background: rgba(255, 255, 255, .06);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    margin-bottom: 18px;
+  }
+  .brand .mark {
+    width: 46px; height: 46px; flex: none;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #17a2b2, #0d6b7a);
+    display: grid; place-items: center;
+    color: #fff;
+    box-shadow: 0 8px 18px -10px rgba(23, 162, 178, .9), inset 0 0 0 1px rgba(255,255,255,.18);
+  }
+  .brand .mark svg { width: 25px; height: 25px; }
+  .brand .words { min-width: 0; }
+  .brand .words strong { display: block; color: #fff; font-size: 21px; line-height: 1.1; }
+  .brand .words span { display: block; color: #8ea9c2; font-size: 13px; margin-top: 3px; white-space: nowrap; }
+
+  .nav { display: flex; flex-direction: column; gap: 6px; }
+  .nav .group {
+    color: #7d97b1;
+    font-size: 12.5px;
+    letter-spacing: .2px;
+    padding: 14px 8px 6px;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #b9cddf;
+    text-decoration: none;
+    border-radius: 12px;
+    padding: 10px;
+    line-height: 1.25;
+    transition: background .16s, color .16s;
+    position: relative;
+  }
+  .nav a svg { width: 21px; height: 21px; flex: none; opacity: .85; }
+  .nav a span.text { font-size: 15px; white-space: nowrap; }
+  .nav a:hover { background: rgba(255, 255, 255, .07); color: #fff; }
+  .nav a.active {
+    background: linear-gradient(90deg, rgba(23, 162, 178, .28), rgba(23, 162, 178, .12));
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgba(96, 216, 226, .22);
+  }
+  .nav a.active svg { opacity: 1; color: #6fd9e2; }
+  .nav a.active::after {
+    content: "";
+    position: absolute;
+    right: -12px; top: 50%; transform: translateY(-50%);
+    width: 3px; height: 22px; border-radius: 3px;
+    background: #48cbd6;
+  }
+
+  .rail .foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    color: #7d97b1;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  .rail .foot .ver {
+    display: inline-flex; align-items: center; gap: 6px;
+    color: #9fb8cd; background: rgba(255,255,255,.05);
+    border-radius: 8px; padding: 3px 8px; margin-top: 4px;
+  }
+
+  html, body { overflow-x: hidden; }
+
+  /* حالت A: ریل آیکونی */
+  .app[data-layout="rail"] .brand .words,
+  .app[data-layout="rail"] .nav .group,
+  .app[data-layout="rail"] .rail .foot .words { display: none; }
+  .app[data-layout="rail"] .brand { justify-content: center; padding-bottom: 18px; }
+  .app[data-layout="rail"] .rail { overflow: hidden; }
+  .app[data-layout="rail"] .nav a {
+    flex-direction: column;
+    gap: 0;
+    padding: 13px 2px;
+  }
+  .app[data-layout="rail"] .nav a svg { width: 23px; height: 23px; }
+  .app[data-layout="rail"] .nav a span.text { display: none; }
+  .app[data-layout="rail"] .nav .group + a { margin-top: 12px; }
+  .app[data-layout="rail"] .foot { text-align: center; }
+
+  /* حالت B: نوار پهن */
+  .app[data-layout="wide"] .rail { width: 232px; }
+  .app[data-layout="wide"] .rail .foot .words { display: block; }
+  .app[data-layout="wide"] .nav a span.text { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---------- فضای کار ---------- */
+  .workspace {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 22px 24px 14px 20px;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .topbar { display: flex; align-items: center; gap: 16px; }
+  .topbar .heading { min-width: 0; }
+  .topbar h1 { margin: 0; font-size: 30px; line-height: 1.15; letter-spacing: -.2px; }
+  .topbar .sub { color: var(--muted); font-size: 14.5px; margin-top: 3px; display: flex; align-items: center; gap: 8px; }
+  .topbar .sub .sep { width: 4px; height: 4px; border-radius: 50%; background: #b8c7d6; }
+  .topbar .spacer { flex: 1; }
+
+  .field {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0 12px;
+    height: 44px;
+    color: var(--muted);
+    box-shadow: 0 1px 2px rgba(16,36,59,.03);
+  }
+  .field:focus-within { border-color: #9fd0d8; box-shadow: 0 0 0 4px rgba(13, 125, 140, .08); }
+  .field svg { width: 18px; height: 18px; flex: none; }
+  .field input {
+    border: 0; outline: 0; background: transparent;
+    font: inherit; font-size: 15.5px; color: var(--ink);
+    width: 100%;
+  }
+  .field input::placeholder { color: #97a9bd; }
+  .field.search { width: 290px; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 44px; padding: 0 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    font-size: 14.5px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  .pill svg { width: 17px; height: 17px; color: var(--brand); }
+  .pill b { font-weight: 700; color: var(--ink); }
+  .pill.soft { background: #eaf2f8; border-color: #dbe7f1; color: #4b6480; }
+
+  .user {
+    display: flex; align-items: center; gap: 10px;
+    height: 48px; padding: 0 12px 0 6px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+  .user .avatar {
+    width: 34px; height: 34px; border-radius: 11px; flex: none;
+    display: grid; place-items: center;
+    background: linear-gradient(145deg, #e2f3f5, #cfe9ee);
+    color: var(--brand-2); font-weight: 700; font-size: 16px;
+  }
+  .user .who { line-height: 1.25; }
+  .user .who b { display: block; font-size: 14.5px; }
+  .user .who span { color: var(--muted); font-size: 12.5px; }
+  .user .caret { color: #9fb0c2; width: 14px; height: 14px; }
+
+  /* ---------- کارت شاخص ---------- */
+  .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .metric {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px 18px 15px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .metric::before {
+    content: "";
+    position: absolute; inset: 0 auto 0 0; width: 3px;
+    background: var(--line-strong);
+  }
+  .metric.accent::before { background: linear-gradient(180deg, #17a2b2, #0d6b7a); }
+  .metric .head { display: flex; align-items: center; gap: 10px; }
+  .metric .tile {
+    width: 38px; height: 38px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: #eef4f9; color: #5c7893; flex: none;
+  }
+  .metric.accent .tile { background: var(--brand-soft); color: var(--brand-2); }
+  .metric .tile svg { width: 20px; height: 20px; }
+  .metric .title { color: var(--muted); font-size: 14.5px; }
+  .metric .value {
+    margin: 12px 0 2px;
+    font-size: 33px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.3px;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric.accent .value { color: var(--brand-2); }
+  .metric .value small { font-size: 15px; font-weight: 400; color: var(--muted); margin-right: 6px; }
+  .metric .note { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #8a9cb0; }
+  .metric .chip {
+    font-size: 12.5px; border-radius: 999px; padding: 2px 9px;
+    background: var(--good-soft); color: var(--good);
+  }
+  .spark { display: flex; align-items: flex-end; gap: 3px; height: 26px; margin-right: auto; opacity: .75; }
+  .spark i { display: block; width: 5px; border-radius: 3px; background: #cfe4e9; }
+  .metric.accent .spark i { background: #a9dbe2; }
+  .metric.accent .spark i:nth-child(n+5) { background: #5ec3ce; }
+
+  /* ---------- کارت جدول ---------- */
+  .panel {
+    flex: 1;
+    min-height: 0;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .panel-head {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px 20px 14px;
+  }
+  .panel-head h2 { margin: 0; font-size: 20px; letter-spacing: -.1px; }
+  .panel-head .count {
+    font-size: 12.5px; color: #5b748d; background: #eef4f9;
+    border-radius: 999px; padding: 3px 10px;
+  }
+  .panel-head .meta { color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .panel-head .spacer { flex: 1; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 38px; padding: 0 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink-2);
+    font: inherit; font-size: 14px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .16s;
+  }
+  .btn svg { width: 17px; height: 17px; color: #6f859c; }
+  .btn:hover { background: #f4f8fb; border-color: #c4d6e5; }
+  .btn.primary {
+    background: linear-gradient(180deg, #11899a, #0d7381);
+    border-color: #0c6b79;
+    color: #fff;
+    font-weight: 700;
+    box-shadow: 0 10px 20px -14px #0d7381;
+  }
+  .btn.primary svg { color: #e8fbfd; }
+  .btn.primary:hover { background: linear-gradient(180deg, #0f93a5, #0b6b78); }
+  .btn.soft { background: var(--brand-soft); border-color: #cfe8ec; color: var(--brand-2); }
+  .btn.soft svg { color: var(--brand-2); }
+  .btn.ghost { border-color: transparent; background: transparent; color: #7b8fa4; }
+  .btn.ghost:hover { background: #f2f6fa; }
+  .btn.icon { padding: 0; width: 38px; justify-content: center; }
+
+  .filters {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 20px 14px;
+  }
+  .filters .field { height: 40px; }
+  .filters .field.grow { flex: 1; min-width: 180px; }
+  .filters .select {
+    position: relative;
+    display: inline-flex; align-items: center;
+    height: 40px; padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--ink-2);
+    font-size: 14px;
+    gap: 8px;
+    white-space: nowrap;
+  }
+  .filters .select svg { width: 15px; height: 15px; color: #93a6ba; }
+  .filters .select .lbl { color: var(--muted); font-size: 13px; }
+  .filters .spacer { flex: 1; }
+  .filters .reset {
+    font-size: 13.5px; color: #7d90a6; display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer;
+  }
+  .filters .reset svg { width: 14px; height: 14px; }
+
+  .table-wrap { flex: 1; min-height: 0; overflow: hidden; border-top: 1px solid var(--line); }
+  table { width: 100%; border-collapse: separate; border-spacing: 0; }
+  thead th {
+    position: sticky; top: 0; z-index: 2;
+    background: var(--surface-2);
+    color: #5f7590;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  thead th.money, thead th.num { text-align: left; }
+  thead th.first { padding-right: 20px; }
+  thead th .sorter { display: inline-flex; align-items: center; gap: 4px; }
+  thead th .sorter svg { width: 12px; height: 12px; color: #a8b9cb; }
+
+  tbody td {
+    padding: 0 14px;
+    height: 56px;
+    border-bottom: 1px solid #eef3f8;
+    font-size: 15px;
+    color: var(--ink-2);
+    white-space: nowrap;
+  }
+  tbody td.first { padding-right: 20px; }
+  tbody tr { transition: background .14s; }
+  tbody tr:hover { background: #f6fafc; }
+  tbody tr:hover td { border-bottom-color: #e6eff6; }
+  tbody tr:last-child td { border-bottom: none; }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    background: #eef3f8;
+    color: #4d657e;
+  }
+  .tag.teal { background: var(--brand-soft); color: var(--brand-2); }
+  .tag.amber { background: var(--warn-soft); color: var(--warn); }
+  .tag.violet { background: #efeafb; color: #6247a8; }
+  .tag.sky { background: #e8f1fb; color: #2a669f; }
+
+  .code {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-variant-numeric: tabular-nums;
+    color: #2d4a63;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  .code .sq {
+    width: 8px; height: 8px; border-radius: 3px; background: #b9d9de; flex: none;
+  }
+  tbody tr:hover .code .sq { background: #5ec3ce; }
+
+  .asset-title { color: var(--ink); font-weight: 700; font-size: 15.5px; }
+  .asset-sub { color: #91a3b7; font-size: 12.5px; margin-top: 1px; }
+
+  td.money, td.num { text-align: left; font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: plaintext; }
+  td.money { color: #24405c; font-size: 15px; }
+  td.money.strong { color: var(--brand-2); font-weight: 700; }
+
+  .status {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px;
+    color: var(--good);
+    background: var(--good-soft);
+    border-radius: 999px;
+    padding: 3px 10px;
+  }
+  .status i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .status.open { color: var(--warn); background: var(--warn-soft); }
+  .status.closed { color: #5a6f88; background: #eef2f7; }
+
+  .row-actions { display: flex; gap: 4px; opacity: 0; transition: .14s; }
+  tbody tr:hover .row-actions { opacity: 1; }
+  .row-actions button {
+    width: 30px; height: 30px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent;
+    display: grid; place-items: center; cursor: pointer;
+  }
+  .row-actions button:hover { background: #eaf3f7; border-color: #dbe8f0; }
+  .row-actions svg { width: 16px; height: 16px; color: #6d849b; }
+
+  /* ---------- پاورقی ---------- */
+  .pager {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 20px;
+    border-top: 1px solid var(--line);
+    background: #fbfdfe;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+  .pager .spacer { flex: 1; }
+  .pager .navbtn {
+    width: 32px; height: 32px; border-radius: 9px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    display: grid; place-items: center;
+    cursor: pointer;
+    color: #62788f;
+  }
+  .pager .navbtn svg { width: 14px; height: 14px; }
+  .pager .navbtn[disabled] { opacity: .45; cursor: default; }
+  .pager .page {
+    min-width: 34px; height: 32px; padding: 0 9px;
+    display: grid; place-items: center;
+    border-radius: 9px;
+    background: var(--brand-2); color: #fff;
+    font-weight: 700;
+  }
+  .pager .size {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 9px; height: 32px; padding: 0 10px;
+  }
+  .pager .size svg { width: 13px; height: 13px; color: #9aacbe; }
+
+  .note-strip {
+    margin: 0 20px 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: #eef6f8;
+    color: #3f6a75;
+    font-size: 13px;
+    display: flex; align-items: center; gap: 9px;
+  }
+  .note-strip svg { width: 16px; height: 16px; color: #12838f; flex: none; }
+
+  @media (max-width: 1100px) {
+    .stage { padding: 10px; }
+    .app { height: auto; min-height: 820px; }
+    .metrics { grid-template-columns: 1fr; }
+    .field.search { width: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="preview-bar">
+  <span class="dot"></span>
+  <span><b>پیش‌نمایش رابط کاربری</b> — طرح پیشنهادی نسخه ۱.۶</span>
+  <span class="hint">این صفحه فقط نمایش است؛ هیچ تغییری در برنامه اصلی اعمال نشده.</span>
+  <span class="spacer"></span>
+  <span class="hint">چیدمان:</span>
+  <div class="switch">
+    <button type="button" class="on" data-layout="rail">الف — ریل آیکونی</button>
+    <button type="button" data-layout="wide">ب — نوار پهن</button>
+  </div>
+</div>
+
+<div class="stage">
+  <div class="fit" id="fit">
+  <div class="app" data-layout="rail" id="app">
+
+    <!-- ============ نوار کناری ============ -->
+    <aside class="rail">
+      <div class="brand">
+        <div class="mark" title="اموال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+          </svg>
+        </div>
+        <div class="words">
+          <strong>اموال</strong>
+          <span>مدیریت دارایی و استهلاک</span>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <div class="group">فضای کار</div>
+        <a href="#" class="active" title="داشبورد دارایی‌ها">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+          </svg>
+          <span class="text">داشبورد دارایی‌ها</span>
+        </a>
+        <a href="#" title="گزارش‌ساز">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3.5h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"/>
+            <path d="M14 3.5v4h4"/><path d="M8.5 12h7M8.5 16h5"/>
+          </svg>
+          <span class="text">گزارش‌ساز</span>
+        </a>
+        <a href="#" title="بستن سال و سوابق">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+            <path d="m9 14.5 2 2 4-4"/>
+          </svg>
+          <span class="text">بستن سال و سوابق</span>
+        </a>
+        <a href="#" title="بررسی سلامت داده">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.5 4.5 6.5v5c0 4.6 3.2 7.9 7.5 9 4.3-1.1 7.5-4.4 7.5-9v-5z"/>
+            <path d="m8.8 12.2 2.2 2.2 4.2-4.4"/>
+          </svg>
+          <span class="text">بررسی سلامت داده</span>
+        </a>
+        <a href="#" title="مشخصات سازمان">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 20.5V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v15.5"/>
+            <path d="M14 9.5h5a1 1 0 0 1 1 1v10"/><path d="M3 20.5h18"/>
+            <path d="M7 8h4M7 12h4M7 16h4M17 13h0M17 17h0"/>
+          </svg>
+          <span class="text">مشخصات سازمان</span>
+        </a>
+
+        <div class="group">تبادل اطلاعات</div>
+        <a href="#" title="ورود اکسل / CSV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.5v11M7.5 10 12 14.5 16.5 10"/><path d="M4.5 16.5v3a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3"/>
+          </svg>
+          <span class="text">ورود اکسل / CSV</span>
+        </a>
+        <a href="#" title="نواقص ورود">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3.8 21 20H3z"/><path d="M12 9.5v4.5M12 17.2h0"/>
+          </svg>
+          <span class="text">نواقص ورود</span>
+        </a>
+        <a href="#" title="خروجی اکسل">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 14.5v-11M7.5 8 12 3.5 16.5 8"/><path d="M4.5 16.5v3a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-3"/>
+          </svg>
+          <span class="text">خروجی اکسل</span>
+        </a>
+      </nav>
+
+      <div class="foot">
+        <span class="words">ماده ۱۴۹ ق.م.م<br>نسخهٔ ۱.۶.۰</span>
+        <span class="ver">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/>
+          </svg>
+          به‌روز
+        </span>
+      </div>
+    </aside>
+
+    <!-- ============ فضای کار ============ -->
+    <main class="workspace">
+
+      <div class="topbar">
+        <div class="heading">
+          <h1>دارایی‌های ثابت</h1>
+          <div class="sub">
+            <span>شرکت نمونهٔ صنعتی</span>
+            <span class="sep"></span>
+            <span>سال مالی ۱۴۰۵</span>
+          </div>
+        </div>
+        <div class="spacer"></div>
+
+        <label class="field search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+          </svg>
+          <input type="text" placeholder="جستجوی سریع: برچسب، شرح، تحویل‌گیرنده…">
+        </label>
+
+        <div class="pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/>
+          </svg>
+          <span>۱۴ آذر ۱۴۰۵</span>
+        </div>
+
+        <div class="user">
+          <span class="avatar">م</span>
+          <span class="who"><b>مدیر سیستم</b><span>مدیر مالی</span></span>
+          <svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+      </div>
+
+      <section class="metrics">
+        <article class="metric">
+          <div class="head">
+            <span class="tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
+                <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+              </svg>
+            </span>
+            <span class="title">تعداد دارایی‌ها</span>
+            <span class="spark"><i style="height:8px"></i><i style="height:12px"></i><i style="height:10px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:17px"></i><i style="height:24px"></i></span>
+          </div>
+          <div class="value">۱۲۴ <small>دارایی</small></div>
+          <div class="note"><span class="chip">۳ افزوده‌شده این ماه</span> مطابق جستجو و فیلتر فعلی</div>
+        </article>
+
+        <article class="metric">
+          <div class="head">
+            <span class="tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5h0M18 14.5h0"/>
+              </svg>
+            </span>
+            <span class="title">بهای تمام‌شده</span>
+          </div>
+          <div class="value">۸۴٬۲۵۰٬۰۰۰٬۰۰۰ <small>ریال</small></div>
+          <div class="note">جمع بهای تمام‌شدهٔ دارایی‌های سال جاری</div>
+        </article>
+
+        <article class="metric accent">
+          <div class="head">
+            <span class="tile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 17.5 9 12l3.5 3.5L20.5 7"/><path d="M15.5 7h5v5"/>
+              </svg>
+            </span>
+            <span class="title">استهلاک سال مالی ۱۴۰۵</span>
+            <span class="spark"><i style="height:9px"></i><i style="height:13px"></i><i style="height:11px"></i><i style="height:17px"></i><i style="height:15px"></i><i style="height:21px"></i><i style="height:25px"></i></span>
+          </div>
+          <div class="value">۶٬۹۳۰٬۴۵۰٬۰۰۰ <small>ریال</small></div>
+          <div class="note"><span class="chip">۸٪ از بهای تمام‌شده</span> سال باز — محاسبه قابل بازبینی</div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>فهرست دارایی‌ها</h2>
+            <div class="meta">ردیف ۱ تا ۶ از ۱۲۴ نتیجه · سال باز</div>
+          </div>
+          <div class="spacer"></div>
+          <button class="btn soft" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 7h14M5 12h9M5 17h6"/>
+            </svg>
+            هزینه‌ها و تحویل
+          </button>
+          <button class="btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m14.5 5.5 4 4L8 20H4v-4z"/><path d="M12.5 7.5l4 4"/>
+            </svg>
+            ویرایش
+          </button>
+          <button class="btn primary" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+            افزودن دارایی
+          </button>
+        </div>
+
+        <div class="filters">
+          <label class="field grow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>
+            </svg>
+            <input type="text" value="خودرو">
+          </label>
+          <div class="select">
+            <span class="lbl">روش:</span><span>همه روش‌ها</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="select">
+            <span class="lbl">سرفصل:</span><span>وسایل نقلیه</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <div class="select">
+            <span class="lbl">سال مالی:</span><span>۱۴۰۵</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </div>
+          <span class="reset">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            پاک کردن فیلترها
+          </span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="first">شماره برچسب</th>
+                <th>شرح دارایی</th>
+                <th>گروه / سرفصل</th>
+                <th>روش استهلاک</th>
+                <th class="money">بهای تمام‌شده</th>
+                <th class="money">استهلاک سال</th>
+                <th class="money">استهلاک انباشته</th>
+                <th class="money">ارزش دفتری پایان دوره</th>
+                <th class="num">وضعیت</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="first"><span class="code"><span class="sq"></span>۱۴۰۵-۰۰۴۲</span></td>
+                <td>
+                  <div class="asset-title">خودرو سواری پژو پارس</div>
+                  <div class="asset-sub">تحویل‌گیرنده: واحد بازرگانی</div>
+                </td>
+                <td><span class="tag sky">وسایل نقلیه</span></td>
+                <td><span class="tag teal">نزولی</span></td>
+                <td class="money">۱۲٬۵۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money strong">۳٬۰۵۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۶٬۱۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۶٬۴۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="num"><span class="status"><i></i>فعال</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" title="ویرایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/></svg></button>
+                    <button type="button" title="جزئیات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="first"><span class="code"><span class="sq"></span>۱۴۰۵-۰۰۳۸</span></td>
+                <td>
+                  <div class="asset-title">ساختمان اداری — بلوک الف</div>
+                  <div class="asset-sub">تحویل‌گیرنده: مدیریت اداری</div>
+                </td>
+                <td><span class="tag amber">ساختمان</span></td>
+                <td><span class="tag teal">مستقیم</span></td>
+                <td class="money">۴۲٬۰۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money strong">۱٬۴۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۴٬۲۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۳۷٬۸۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="num"><span class="status"><i></i>فعال</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" title="ویرایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/></svg></button>
+                    <button type="button" title="جزئیات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="first"><span class="code"><span class="sq"></span>۱۴۰۵-۰۰۳۱</span></td>
+                <td>
+                  <div class="asset-title">رایانه و تجهیزات شبکه</div>
+                  <div class="asset-sub">تحویل‌گیرنده: واحد فناوری اطلاعات</div>
+                </td>
+                <td><span class="tag violet">تجهیزات IT</span></td>
+                <td><span class="tag teal">نزولی</span></td>
+                <td class="money">۲٬۴۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money strong">۸۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۱٬۶۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۸۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="num"><span class="status"><i></i>فعال</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" title="ویرایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/></svg></button>
+                    <button type="button" title="جزئیات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="first"><span class="code"><span class="sq"></span>۱۴۰۴-۰۱۹۷</span></td>
+                <td>
+                  <div class="asset-title">ماشین‌آلات خط تولید</div>
+                  <div class="asset-sub">تحویل‌گیرنده: کارگاه تولید</div>
+                </td>
+                <td><span class="tag">ماشین‌آلات</span></td>
+                <td><span class="tag teal">مستقیم</span></td>
+                <td class="money">۲۷٬۳۵۰٬۰۰۰٬۰۰۰</td>
+                <td class="money strong">۱٬۳۶۷٬۵۰۰٬۰۰۰</td>
+                <td class="money">۵٬۴۷۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۲۱٬۸۸۰٬۰۰۰٬۰۰۰</td>
+                <td class="num"><span class="status"><i></i>فعال</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" title="ویرایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/></svg></button>
+                    <button type="button" title="جزئیات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="first"><span class="code"><span class="sq"></span>۱۴۰۳-۰۱۲۲</span></td>
+                <td>
+                  <div class="asset-title">اثاثیه و منصوبات دفتر مرکزی</div>
+                  <div class="asset-sub">تحویل‌گیرنده: مدیریت اداری</div>
+                </td>
+                <td><span class="tag amber">اثاثیه</span></td>
+                <td><span class="tag teal">نزولی</span></td>
+                <td class="money">۹۸۰٬۰۰۰٬۰۰۰</td>
+                <td class="money strong">۰</td>
+                <td class="money">۹۸۰٬۰۰۰٬۰۰۰</td>
+                <td class="money">۰</td>
+                <td class="num"><span class="status closed"><i></i>مستهلک‌شده</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" title="ویرایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/></svg></button>
+                    <button type="button" title="جزئیات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="first"><span class="code"><span class="sq"></span>۱۴۰۵-۰۰۰۹</span></td>
+                <td>
+                  <div class="asset-title">زمین کارگاه — بدون استهلاک</div>
+                  <div class="asset-sub">تحویل‌گیرنده: واحد حقوقی</div>
+                </td>
+                <td><span class="tag sky">زمین</span></td>
+                <td><span class="tag">غیرمشمول</span></td>
+                <td class="money">۱۸٬۰۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="money strong">—</td>
+                <td class="money">—</td>
+                <td class="money">۱۸٬۰۰۰٬۰۰۰٬۰۰۰</td>
+                <td class="num"><span class="status open"><i></i>بدون استهلاک</span></td>
+                <td>
+                  <div class="row-actions">
+                    <button type="button" title="ویرایش"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m14.5 5.5 4 4L8 20H4v-4z"/></svg></button>
+                    <button type="button" title="جزئیات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pager">
+          <span>ردیف در صفحه:</span>
+          <span class="size">۱۰۰
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+          </span>
+          <span class="spacer"></span>
+          <span>صفحه</span>
+          <span class="page">۱</span>
+          <span>از ۲</span>
+          <button class="navbtn" type="button" disabled title="قبلی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button class="navbtn" type="button" title="بعدی">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 6-6 6 6 6"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <div class="note-strip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/>
+        </svg>
+        سال مالی ۱۴۰۵ باز است؛ مبالغ محاسبهٔ زنده و قابل بازبینی‌اند. بستن سال، نتیجه را قطعی و در سوابق ثبت می‌کند.
+      </div>
+    </main>
+  </div>
+  </div>
+</div>
+
+<script>
+  const app = document.getElementById('app');
+  const fit = document.getElementById('fit');
+  const params = new URLSearchParams(location.search);
+
+  if (params.get('layout') === 'wide') {
+    app.setAttribute('data-layout', 'wide');
+    document.querySelectorAll('.switch button').forEach(function (b) {
+      b.classList.toggle('on', b.dataset.layout === 'wide');
+    });
+  }
+  if (params.get('bar') === '0') {
+    document.querySelector('.preview-bar').style.display = 'none';
+    document.querySelector('.stage').style.paddingTop = '0';
+  }
+
+  function fitApp() {
+    const available = document.querySelector('.stage').clientWidth - 44;
+    const scale = Math.min(1, available / 1440);
+    fit.style.transform = 'scale(' + scale + ')';
+    fit.style.height = (940 * scale) + 'px';
+    fit.style.width = '1440px';
+  }
+  window.addEventListener('resize', fitApp);
+  fitApp();
+
+  document.querySelectorAll('.switch button').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.querySelectorAll('.switch button').forEach(function (b) { b.classList.remove('on'); });
+      button.classList.add('on');
+      app.setAttribute('data-layout', button.dataset.layout);
+      fitApp();
+    });
+  });
+</script>
+</body>
+</html>

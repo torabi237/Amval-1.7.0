@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نتیجه پیاده‌سازی رابط کاربری ۱.۶.۰</title>
+<style>
+  @font-face { font-family: "Nazanin"; src: url("fonts/B Nazanin-.ttf"); font-weight: 400; }
+  @font-face { font-family: "Nazanin"; src: url("fonts/B Nazanin Bold-.ttf"); font-weight: 700; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px; background: #e7eef6; color: #14243b;
+    font-family: "Nazanin", "Vazirmatn", "Segoe UI", Tahoma, sans-serif; font-size: 17px;
+  }
+  header { max-width: 1180px; margin: 0 auto 18px; }
+  h1 { margin: 0 0 4px; font-size: 28px; }
+  p { margin: 0; color: #5f7590; font-size: 15px; }
+  .tabs { max-width: 1180px; margin: 0 auto 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs button {
+    font: inherit; font-size: 14px; cursor: pointer; padding: 8px 16px;
+    border-radius: 10px; border: 1px solid #cfe0ec; background: #fff; color: #3d5169;
+  }
+  .tabs button.on { background: #0d7381; border-color: #0c6b79; color: #fff; }
+  .stage {
+    max-width: 1180px; margin: 0 auto; background: #fff; border: 1px solid #dbe7f1;
+    border-radius: 18px; padding: 14px; box-shadow: 0 24px 60px -34px rgba(9, 24, 40, .55);
+  }
+  .stage img { display: block; width: 100%; height: auto; border-radius: 10px; }
+  .stage .cap { color: #7086a0; font-size: 13.5px; padding: 8px 4px 2px; }
+  figure { margin: 0; display: none; }
+  figure.on { display: block; }
+</style>
+</head>
+<body>
+<header>
+  <h1>نتیجه پیاده‌سازی — اموال ۱.۶.۰</h1>
+  <p>تصاویر از اجرای واقعی برنامه (بدون داده واقعی) تهیه شده‌اند. این صفحه فقط نمایش است.</p>
+</header>
+<div class="tabs">
+  <button class="on" data-view="main">پنجره اصلی</button>
+  <button data-view="login">ورود</button>
+  <button data-view="asset">ثبت / ویرایش دارایی</button>
+  <button data-view="report">گزارش‌ساز</button>
+  <button data-view="fiscal">بستن سال</button>
+  <button data-view="health">سلامت داده</button>
+  <button data-view="organization">مشخصات سازمان</button>
+</div>
+<div class="stage">
+  <figure class="on" id="main"><img src="final-main.png" alt="پنجره اصلی"><div class="cap">نوار کناری ریل آیکونی، کارت‌های شاخص و جدول دارایی‌ها بدون پیمایش افقی</div></figure>
+  <figure id="login"><img src="final-login.png" alt="پنجره ورود"><div class="cap">ورود به سامانه با نشان برنامه و کارت فرم یکدست</div></figure>
+  <figure id="asset"><img src="final-asset.png" alt="فرم دارایی"><div class="cap">فرم ثبت و ویرایش دارایی با کارت گرد و فیلدهای یکسان</div></figure>
+  <figure id="report"><img src="final-report.png" alt="گزارش‌ساز"><div class="cap">گزارش‌ساز: انتخاب ستون‌ها، پیش‌نمایش و خروجی</div></figure>
+  <figure id="fiscal"><img src="final-fiscal.png" alt="بستن سال"><div class="cap">بستن سال مالی و سوابق سنوات</div></figure>
+  <figure id="health"><img src="final-health.png" alt="سلامت داده"><div class="cap">بررسی سلامت و تطبیق داده‌ها</div></figure>
+  <figure id="organization"><img src="final-organization.png" alt="مشخصات سازمان"><div class="cap">مشخصات و لوگوی سازمان برای سربرگ گزارش‌ها</div></figure>
+</div>
+<script>
+  document.querySelectorAll('.tabs button').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.querySelectorAll('.tabs button').forEach(function (b) { b.classList.remove('on'); });
+      document.querySelectorAll('figure').forEach(function (f) { f.classList.remove('on'); });
+      button.classList.add('on');
+      document.getElementById(button.dataset.view).classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
