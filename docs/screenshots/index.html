@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اموال | سامانه مدیریت استهلاک دارایی‌های ثابت</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+    <style>
+        body { font-family: 'Vazirmatn', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%); }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- نوار ناوبری -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl font-extrabold text-blue-800">اموال</span>
+                    <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">نسخه ۱.۷.۰</span>
+                </div>
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <a href="#features" class="text-gray-600 hover:text-blue-600 transition font-medium">امکانات</a>
+                    <a href="#docs" class="text-gray-600 hover:text-blue-600 transition font-medium">مستندات</a>
+                    <a href="#download" class="text-gray-600 hover:text-blue-600 transition font-medium">دانلود</a>
+                </div>
+                <a href="https://github.com/torabi237/Amval-1.7.0" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-gray-800 transition shadow-md text-sm font-medium">
+                    مخزن گیت‌هاب
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- بخش هیرو (Hero) -->
+    <section class="gradient-bg text-white py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                مدیریت هوشمند دارایی‌های ثابت و محاسبه استهلاک
+            </h1>
+            <p class="text-xl md:text-2xl text-blue-100 mb-10 max-w-3xl mx-auto leading-relaxed">
+                سامانه‌ای جامع، دقیق و مطابق با استانداردهای حسابداری ایران برای ثبت دارایی‌ها، محاسبه استهلاک (خط مستقیم و مانده نزولی)، بستن سال مالی شمسی و گزارش‌گیری حرفه‌ای.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#download" class="bg-white text-blue-800 font-bold px-8 py-4 rounded-xl hover:bg-gray-100 transition shadow-lg text-lg">
+                    دانلود نسخه ویندوز
+                </a>
+                <a href="https://github.com/torabi237/Amval-1.7.0" class="border-2 border-white text-white font-bold px-8 py-4 rounded-xl hover:bg-white hover:text-blue-800 transition text-lg">
+                    مشاهده مستندات فنی
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش امکانات -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">امکانات کلیدی سامانه اموال</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">تمام ابزارهای مورد نیاز واحد دارایی ثابت و حسابداری در یک نرم‌افزار یکپارچه و امن.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center mb-4 text-2xl">📊</div>
+                    <h3 class="text-xl font-bold mb-2">محاسبه دقیق استهلاک</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">پشتیبانی از روش خط مستقیم (SL) و مانده نزولی (DB) با قاعده توقف در ۱۰٪ بهای تمام‌شده.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-green-100 text-green-600 rounded-xl flex items-center justify-center mb-4 text-2xl">📅</div>
+                    <h3 class="text-xl font-bold mb-2">سال مالی شمسی</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">تعریف، مدیریت و بستن سال‌های مالی شمسی با محاسبه خودکار استهلاک و ارزش دفتری پایان دوره.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-xl flex items-center justify-center mb-4 text-2xl">📥</div>
+                    <h3 class="text-xl font-bold mb-2">ورود و خروج اطلاعات</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">وارد کردن داده‌ها از Excel و CSV با پیش‌نمایش، اعتبارسنجی خطاها و بازبینی پیش از ثبت نهایی.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-xl flex items-center justify-center mb-4 text-2xl">🖨️</div>
+                    <h3 class="text-xl font-bold mb-2">گزارش‌های حرفه‌ای</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">گزارش‌های سالانه و تفصیلی با سربرگ رسمی سازمان، پیش‌نمایش چاپ، خروجی PDF و چاپ مستقیم.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-xl flex items-center justify-center mb-4 text-2xl">🔒</div>
+                    <h3 class="text-xl font-bold mb-2">امنیت و دسترسی</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">مدیریت کاربران با نقش‌های مدیر/کاربر، قفل موقت پس از تلاش ناموفق و ثبت دقیق رویدادها.</p>
+                </div>
+                <div class="p-6 bg-gray-50 rounded-2xl border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition duration-300">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center mb-4 text-2xl">💾</div>
+                    <h3 class="text-xl font-bold mb-2">پشتیبان‌گیری مطمئن</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">بک‌آپ دستی و خودکار با بررسی سلامت فایل پیش از بازیابی و نگهداری نسخه‌های دوره‌ای.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- فوتر -->
+    <footer class="bg-gray-900 text-gray-400 py-10 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-medium text-gray-300">© ۲۰۲۶ سمین افزار — تمامی حقوق محفوظ است.</p>
+            <p class="text-sm mt-2 text-gray-500">انتشار کد به‌معنای اعطای مجوز استفاده، توزیع یا تغییر نیست. مجوز استفاده با فایل امضاشده صادر می‌شود.</p>
+        </div>
+    </footer>
+</body>
+</html>
